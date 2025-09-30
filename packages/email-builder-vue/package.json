@@ -1,0 +1,36 @@
+{
+  "name": "@usewaypoint/email-builder-vue",
+  "version": "0.0.8",
+  "description": "Vue.js component to render email messages",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npx tsc"
+  },
+  "author": "carlos@usewaypoint.com",
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.0.0",
+    "zod": "^1 || ^2 || ^3"
+  },
+  "dependencies": {
+    "@usewaypoint/block-text-vue": "^0.0.6",
+    "@usewaypoint/block-button-vue": "^0.0.3",
+    "@usewaypoint/block-image-vue": "^0.0.5",
+    "@usewaypoint/document-core-vue": "^0.0.6",
+    "vue": "^3.4.0",
+    "vue/server-renderer": "^3.4.0",
+    "zod": "^3.22.4"
+  }
+}
