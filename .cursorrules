@@ -1,0 +1,107 @@
+# Project Context
+
+This is a no-code email builder project originally built in React. We are currently porting the entire codebase from React to Vue.js.
+
+## Project Structure
+
+- **React packages**: `block-*`, `document-core`, `email-builder`, `editor-sample`
+- **Vue packages**: `block-*-vue`, `document-core-vue`, `email-builder-vue`, `editor-sample-vue`
+
+## Critical Porting Rules
+
+### 1. Follow React Logic EXACTLY
+
+**MANDATORY**: When implementing any Vue component or feature, you MUST:
+- Read the corresponding React implementation first
+- Follow the React logic exactly - do not invent new patterns or approaches
+- Preserve the same component structure, prop interfaces, and behavior
+- Maintain the same data flow and state management patterns
+- Keep the same function/method names and signatures when possible
+
+### 2. When to Ask for Clarification
+
+**STOP and ask the user** if you encounter:
+- React patterns that don't have a direct Vue equivalent (e.g., certain hooks, HOCs)
+- Complex state management that can't be directly translated
+- JSX patterns that are ambiguous in Vue templates
+- Third-party React libraries without Vue equivalents
+- Lifecycle methods or effects that need architectural decisions
+- Any situation where multiple Vue approaches could work
+
+**DO NOT**:
+- Invent new features or functionality
+- Add Vue-specific enhancements without approval
+- Change the API or interface design
+- Simplify or "improve" the React logic during porting
+- Skip or omit features because they're hard to port
+
+### 3. Porting Workflow
+
+For each component/feature port:
+1. **Read** the React source file(s) completely
+2. **Identify** all dependencies, props, state, and effects
+3. **Map** React patterns to Vue equivalents:
+   - `useState` → `ref` or `reactive`
+   - `useEffect` → `watch`, `watchEffect`, or lifecycle hooks
+   - `useCallback`/`useMemo` → `computed`
+   - Props → `defineProps`
+   - Context → `provide`/`inject`
+4. **Implement** the Vue version maintaining exact behavior
+5. **Verify** the port matches React functionality
+
+### 4. Code Style Guidelines
+
+- Use TypeScript with proper typing (match React type definitions)
+- Use Composition API (not Options API)
+- Use `<script setup>` syntax for Vue components
+- Preserve the same prop interfaces and types
+- Keep the same CSS/styling approach
+- Maintain the same file structure within each package
+
+### 5. Testing
+
+- Port tests along with components when they exist
+- Ensure Vue implementation passes equivalent test cases
+- Maintain the same test coverage level
+
+### 6. Documentation
+
+- Update README files in Vue packages to reflect Vue usage
+- Keep documentation structure consistent with React packages
+- Note any intentional deviations from React implementation (with justification)
+
+## Common React → Vue Patterns
+
+```javascript
+// React
+const [value, setValue] = useState(initial)
+// Vue
+const value = ref(initial)
+
+// React
+useEffect(() => { ... }, [deps])
+// Vue
+watch(deps, () => { ... })
+
+// React
+const computed = useMemo(() => ..., [deps])
+// Vue
+const computed = computed(() => ...)
+
+// React
+<Component prop={value} />
+// Vue
+<Component :prop="value" />
+```
+
+## When in Doubt
+
+**Always prefer accuracy over speed.** If you're uncertain about how to port something:
+1. Ask the user for guidance
+2. Provide the React code in question
+3. Suggest possible Vue approaches (if applicable)
+4. Wait for confirmation before implementing
+
+## Remember
+
+The goal is a **faithful port**, not an improvement or rewrite. The React version is the source of truth.
