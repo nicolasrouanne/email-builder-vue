@@ -1,4 +1,4 @@
-import { defineComponent, computed, h, CSSProperties } from 'vue';
+import { defineComponent, computed, h } from 'vue';
 import { z } from 'zod';
 
 const PADDING_SCHEMA = z
@@ -73,18 +73,18 @@ export const Avatar = defineComponent({
     const shape = computed(() => props.props?.shape ?? AvatarPropsDefaults.shape);
 
     const sectionStyle = computed(() => {
-      const style: CSSProperties = {
+      const style: Record<string, any> = {
         textAlign: props.style?.textAlign ?? undefined,
         padding: getPadding(props.style?.padding),
       };
 
       return Object.fromEntries(
         Object.entries(style).filter(([_, value]) => value !== undefined)
-      ) as CSSProperties;
+      );
     });
 
     const imgStyle = computed(() => {
-      const style: CSSProperties = {
+      const style: Record<string, any> = {
         outline: 'none',
         border: 'none',
         textDecoration: 'none',
@@ -102,7 +102,7 @@ export const Avatar = defineComponent({
 
       return Object.fromEntries(
         Object.entries(style).filter(([_, value]) => value !== undefined)
-      ) as CSSProperties;
+      );
     });
 
     return {
