@@ -1,0 +1,31 @@
+{
+  "name": "@usewaypoint/block-button-vue",
+  "version": "0.0.3",
+  "description": "Vue.js Button block component for email builder",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npx tsc"
+  },
+  "author": "carlos@usewaypoint.com",
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.0.0",
+    "zod": "^1 || ^2 || ^3"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "zod": "^3.22.4"
+  }
+}
